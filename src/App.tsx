@@ -18,7 +18,7 @@ const projects: Project[] = [
     image:
       "https://images.unsplash.com/photo-1617791160505-6f00504e3519?auto=format&fit=crop&w=1600&q=90",
     size: "md:col-span-2 md:row-span-2",
-    accent: "#c7ff45",
+    accent: "#f02616",
     description:
       "A tactile launch film where fluid forms and unexpected color shifts bring a new identity to life.",
   },
@@ -29,7 +29,7 @@ const projects: Project[] = [
     image:
       "https://images.unsplash.com/photo-1618172193763-c511deb635ca?auto=format&fit=crop&w=1200&q=90",
     size: "",
-    accent: "#ff594d",
+    accent: "#f02616",
     description:
       "A looping series of impossible objects, built as a study in rhythm, material, and playful scale.",
   },
@@ -40,7 +40,7 @@ const projects: Project[] = [
     image:
       "https://images.unsplash.com/photo-1691443297137-68818fe7bce9?auto=format&fit=crop&w=1200&q=90",
     size: "",
-    accent: "#7c74ff",
+    accent: "#f02616",
     description:
       "An electric title sequence that translates sound into shape for a culture and technology series.",
   },
@@ -51,7 +51,7 @@ const projects: Project[] = [
     image:
       "https://images.unsplash.com/photo-1636955779321-819753cd1741?auto=format&fit=crop&w=1400&q=90",
     size: "md:col-span-2",
-    accent: "#ffb1d1",
+    accent: "#f02616",
     description:
       "A modular visual world of soft gradients and elastic typography for an emerging design platform.",
   },
@@ -62,7 +62,7 @@ const projects: Project[] = [
     image:
       "https://images.unsplash.com/photo-1774279922073-763781fd0c23?auto=format&fit=crop&w=1200&q=90",
     size: "",
-    accent: "#56e8ff",
+    accent: "#f02616",
     description:
       "An immersive light installation choreographed across a curved architectural space.",
   },
@@ -73,7 +73,7 @@ const projects: Project[] = [
     image:
       "https://images.unsplash.com/photo-1710244182004-1c708b3f146d?auto=format&fit=crop&w=1200&q=90",
     size: "",
-    accent: "#ffcc39",
+    accent: "#f02616",
     description:
       "A bold motion toolkit that turns a handful of geometric characters into an endlessly flexible cast.",
   },
@@ -135,17 +135,15 @@ export default function App() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#11110f] text-[#f2f0e9]">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-[#11110f]/85 backdrop-blur-xl">
+    <main className="grit-shell min-h-screen overflow-hidden bg-[#090909] text-[#e5e2da]">
+      <header className="fixed inset-x-0 top-0 z-40 border-b-2 border-white/30 bg-[#090909]/95">
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10">
           <a
             href="#top"
-            className="group flex items-center gap-3 text-[17px] font-bold tracking-[-0.03em]"
+            className="group flex items-center gap-3 text-[17px] font-black uppercase tracking-[-0.04em]"
             aria-label="Sola studio home"
           >
-            <span className="relative block size-4 rounded-full bg-[#c7ff45]">
-              <span className="absolute inset-0 animate-ping rounded-full bg-[#c7ff45] opacity-40" />
-            </span>
+            <span className="relative block size-4 rotate-12 bg-[#f02616]" />
             SOLA MOTION
           </a>
 
@@ -160,7 +158,7 @@ export default function App() {
               Contact
             </a>
             <a
-              className="rounded-full bg-[#f2f0e9] px-5 py-2.5 text-[#11110f] transition hover:bg-[#c7ff45]"
+              className="punk-button bg-[#e5e2da] px-5 py-2.5 text-[#090909] transition hover:bg-[#f02616] hover:text-white"
               href="mailto:hello@solamotion.com"
             >
               Start a project
@@ -168,7 +166,7 @@ export default function App() {
           </nav>
 
           <button
-            className="flex size-11 items-center justify-center rounded-full border border-white/20 md:hidden"
+            className="flex size-11 items-center justify-center border-2 border-white/40 md:hidden"
             onClick={() => setMenuOpen((open) => !open)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
@@ -185,7 +183,7 @@ export default function App() {
         </div>
 
         {menuOpen && (
-          <nav className="border-t border-white/10 bg-[#11110f] px-5 py-8 md:hidden">
+          <nav className="border-t-2 border-white/30 bg-[#090909] px-5 py-8 md:hidden">
             <div className="flex flex-col gap-5 text-3xl font-semibold tracking-tight">
               <a href="#work" onClick={closeMenu}>
                 Work
@@ -229,13 +227,13 @@ export default function App() {
           </div>
 
           <div className="py-12">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#c7ff45]">
+            <p className="tape-label mb-5 inline-block bg-[#f02616] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Motion &nbsp;·&nbsp; 3D &nbsp;·&nbsp; Direction
             </p>
             <h1 className="max-w-[1100px] text-[clamp(4.2rem,11vw,10rem)] font-semibold leading-[0.78] tracking-[-0.075em]">
               Ideas in
               <br />
-              <span className="pl-[0.45em] font-serif font-normal italic text-[#c7ff45]">
+              <span className="pl-[0.35em] font-serif font-normal italic text-[#f02616]">
                 motion.
               </span>
             </h1>
@@ -247,7 +245,7 @@ export default function App() {
               onClick={() => setReelPlaying((playing) => !playing)}
               aria-label={reelPlaying ? "Pause showreel" : "Play showreel"}
             >
-              <span className="flex size-14 items-center justify-center rounded-full bg-[#c7ff45] text-[#11110f] transition duration-300 group-hover:scale-110 md:size-16">
+              <span className="flex size-14 rotate-3 items-center justify-center bg-[#f02616] text-white transition duration-300 group-hover:-rotate-3 group-hover:scale-110 md:size-16">
                 <span className="size-5">
                   <PlayIcon playing={reelPlaying} />
                 </span>
@@ -266,9 +264,12 @@ export default function App() {
         </div>
       </section>
 
-      <section id="work" className="bg-[#f2f0e9] px-5 py-24 text-[#11110f] md:px-10 md:py-36">
+      <section
+        id="work"
+        className="paper-section bg-[#dedbd2] px-5 py-24 text-[#090909] md:px-10 md:py-36"
+      >
         <div className="mx-auto max-w-[1440px]">
-          <div className="mb-14 flex items-end justify-between border-b border-black/20 pb-7 md:mb-20">
+          <div className="mb-14 flex items-end justify-between border-b-4 border-black pb-7 md:mb-20">
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-black/50">
                 01 / Selected work
@@ -286,7 +287,7 @@ export default function App() {
             {projects.map((project, index) => (
               <button
                 key={project.title}
-                className={`project-card group relative overflow-hidden text-left ${project.size}`}
+                className={`project-card group relative overflow-hidden border-2 border-black text-left ${project.size}`}
                 onClick={() => setSelectedProject(project)}
                 aria-label={`View ${project.title} project`}
               >
@@ -296,11 +297,11 @@ export default function App() {
                   className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full bg-black/25 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                <span className="absolute left-5 top-5 -rotate-2 bg-[#f02616] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                   0{index + 1}
                 </span>
                 <span
-                  className="absolute right-5 top-5 flex size-11 translate-y-2 items-center justify-center rounded-full opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+                  className="absolute right-5 top-5 flex size-11 translate-y-2 rotate-6 items-center justify-center opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:-rotate-3 group-hover:opacity-100"
                   style={{ backgroundColor: project.accent }}
                 >
                   <Arrow className="size-5 text-black" />
@@ -324,18 +325,18 @@ export default function App() {
 
       <section
         id="about"
-        className="relative bg-[#7c74ff] px-5 py-24 text-[#11110f] md:px-10 md:py-36"
+        className="paper-section relative border-t-[10px] border-[#f02616] bg-[#c8c5bd] px-5 py-24 text-[#090909] md:px-10 md:py-36"
       >
         <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
           <div className="relative">
-            <div className="aspect-[4/5] overflow-hidden rounded-[2px]">
+            <div className="headshot-frame aspect-[4/5] overflow-hidden border-4 border-black">
               <img
                 src="https://images.unsplash.com/photo-1739341451895-9ada58f6255d?auto=format&fit=crop&w=1400&q=90"
                 alt="Sola, motion designer and creative director"
-                className="h-full w-full object-cover object-center grayscale-[15%]"
+                className="h-full w-full object-cover object-center grayscale"
               />
             </div>
-            <div className="absolute -bottom-6 -right-2 grid size-28 rotate-6 place-items-center rounded-full bg-[#c7ff45] text-center text-[10px] font-bold uppercase leading-relaxed tracking-[0.13em] md:-right-8 md:size-36">
+            <div className="absolute -bottom-6 -right-2 grid size-28 -rotate-6 place-items-center border-2 border-black bg-[#f02616] text-center text-[10px] font-bold uppercase leading-relaxed tracking-[0.13em] text-white shadow-[8px_8px_0_#090909] md:-right-8 md:size-36">
               <span>
                 Making things
                 <br />
@@ -352,7 +353,7 @@ export default function App() {
                 02 / About me
               </p>
               <h2 className="max-w-[740px] text-[clamp(3.3rem,6.5vw,7rem)] font-semibold leading-[0.86] tracking-[-0.065em]">
-                Hi, I’m <span className="font-serif font-normal italic text-[#c7ff45]">Sola.</span>
+                Hi, I’m <span className="font-serif font-normal italic text-[#f02616]">Sola.</span>
               </h2>
               <p className="mt-9 max-w-[680px] text-xl leading-[1.45] tracking-[-0.02em] md:text-3xl">
                 I create vivid motion systems, films, and visual identities for brands that want to
@@ -391,23 +392,23 @@ export default function App() {
         </div>
       </section>
 
-      <footer id="contact" className="bg-[#11110f] px-5 pb-9 pt-24 md:px-10 md:pt-36">
+      <footer id="contact" className="bg-[#090909] px-5 pb-9 pt-24 md:px-10 md:pt-36">
         <div className="mx-auto max-w-[1440px]">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#c7ff45]">
+          <p className="tape-label inline-block bg-[#f02616] px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-white">
             03 / Get in touch
           </p>
           <div className="mt-8 flex flex-col items-start justify-between gap-10 border-b border-white/15 pb-20 lg:flex-row lg:items-end">
             <h2 className="max-w-[1000px] text-[clamp(3.6rem,8.7vw,8.5rem)] font-semibold leading-[0.84] tracking-[-0.07em]">
               Let’s make
               <br />
-              something <span className="font-serif font-normal italic text-[#c7ff45]">move.</span>
+              something <span className="font-serif font-normal italic text-[#f02616]">move.</span>
             </h2>
             <a
               href="mailto:hello@solamotion.com"
-              className="group flex shrink-0 items-center gap-4 rounded-full bg-[#f2f0e9] py-3 pl-6 pr-3 text-sm font-bold uppercase tracking-[0.1em] text-[#11110f] transition hover:bg-[#c7ff45]"
+              className="punk-button group flex shrink-0 items-center gap-4 bg-[#e5e2da] py-3 pl-6 pr-3 text-sm font-bold uppercase tracking-[0.1em] text-[#090909] transition hover:bg-[#f02616] hover:text-white"
             >
               Say hello
-              <span className="grid size-11 place-items-center rounded-full bg-[#11110f] text-white">
+              <span className="grid size-11 place-items-center bg-[#090909] text-white">
                 <Arrow className="size-5 transition group-hover:rotate-45" />
               </span>
             </a>
@@ -454,9 +455,9 @@ export default function App() {
             if (event.target === event.currentTarget) setSelectedProject(null);
           }}
         >
-          <div className="relative w-full max-w-4xl overflow-hidden bg-[#f2f0e9] text-[#11110f] shadow-2xl">
+          <div className="relative w-full max-w-4xl overflow-hidden border-4 border-white bg-[#dedbd2] text-[#090909] shadow-[12px_12px_0_#f02616]">
             <button
-              className="absolute right-4 top-4 z-10 grid size-11 place-items-center rounded-full bg-black text-xl text-white transition hover:rotate-90"
+              className="absolute right-4 top-4 z-10 grid size-11 place-items-center border-2 border-white bg-black text-xl text-white transition hover:rotate-90"
               onClick={() => setSelectedProject(null)}
               aria-label="Close project"
             >
@@ -466,7 +467,7 @@ export default function App() {
               <img
                 src={selectedProject.image}
                 alt=""
-                className="h-[320px] w-full object-cover md:h-[590px]"
+                className="h-[320px] w-full object-cover grayscale contrast-125 md:h-[590px]"
               />
               <div className="flex flex-col justify-between p-7 md:p-10">
                 <div>
