@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A motion graphics designer’s portfolio showcases a sizzle reel, project gallery, and personal profile to help visitors explore their work and experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
