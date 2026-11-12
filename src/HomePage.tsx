@@ -1,83 +1,6 @@
-import { useEffect, useState } from "react";
-
-type Project = {
-  title: string;
-  category: string;
-  year: string;
-  image: string;
-  size: string;
-  accent: string;
-  description: string;
-};
-
-const projects: Project[] = [
-  {
-    title: "Kinetic Bloom",
-    category: "Brand Film",
-    year: "2025",
-    image:
-      "https://images.unsplash.com/photo-1617791160505-6f00504e3519?auto=format&fit=crop&w=1600&q=90",
-    size: "md:col-span-2 md:row-span-2",
-    accent: "#f02616",
-    description:
-      "A tactile launch film where fluid forms and unexpected color shifts bring a new identity to life.",
-  },
-  {
-    title: "New Dimensions",
-    category: "3D / CGI",
-    year: "2025",
-    image:
-      "https://images.unsplash.com/photo-1618172193763-c511deb635ca?auto=format&fit=crop&w=1200&q=90",
-    size: "",
-    accent: "#f02616",
-    description:
-      "A looping series of impossible objects, built as a study in rhythm, material, and playful scale.",
-  },
-  {
-    title: "Pulse",
-    category: "Title Sequence",
-    year: "2024",
-    image:
-      "https://images.unsplash.com/photo-1691443297137-68818fe7bce9?auto=format&fit=crop&w=1200&q=90",
-    size: "",
-    accent: "#f02616",
-    description:
-      "An electric title sequence that translates sound into shape for a culture and technology series.",
-  },
-  {
-    title: "Soft Systems",
-    category: "Art Direction",
-    year: "2024",
-    image:
-      "https://images.unsplash.com/photo-1636955779321-819753cd1741?auto=format&fit=crop&w=1400&q=90",
-    size: "md:col-span-2",
-    accent: "#f02616",
-    description:
-      "A modular visual world of soft gradients and elastic typography for an emerging design platform.",
-  },
-  {
-    title: "Afterlight",
-    category: "Experiential",
-    year: "2024",
-    image:
-      "https://images.unsplash.com/photo-1774279922073-763781fd0c23?auto=format&fit=crop&w=1200&q=90",
-    size: "",
-    accent: "#f02616",
-    description:
-      "An immersive light installation choreographed across a curved architectural space.",
-  },
-  {
-    title: "Play / Form",
-    category: "Motion Identity",
-    year: "2023",
-    image:
-      "https://images.unsplash.com/photo-1710244182004-1c708b3f146d?auto=format&fit=crop&w=1200&q=90",
-    size: "",
-    accent: "#f02616",
-    description:
-      "A bold motion toolkit that turns a handful of geometric characters into an endlessly flexible cast.",
-  },
-];
+import { useState } from "react";
+import { Link } from "react-router";
+import { projects } from "./projectData";
 
 function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -112,25 +35,6 @@ function PlayIcon({ playing }: { playing: boolean }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [reelPlaying, setReelPlaying] = useState(false);
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  useEffect(() => {
-    document.body.style.overflow = selectedProject ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [selectedProject]);
-
-  useEffect(() => {
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelectedProject(null);
-        setMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, []);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -285,10 +189,10 @@ export default function App() {
 
           <div className="grid auto-rows-[330px] grid-cols-1 gap-4 md:grid-cols-3 md:auto-rows-[300px]">
             {projects.map((project, index) => (
-              <button
+              <Link
                 key={project.title}
+                to={`/work/${project.slug}`}
                 className={`project-card group relative overflow-hidden border-2 border-black text-left ${project.size}`}
-                onClick={() => setSelectedProject(project)}
                 aria-label={`View ${project.title} project`}
               >
                 <img
@@ -317,7 +221,7 @@ export default function App() {
                   </span>
                   <span className="text-xs text-white/60">{project.year}</span>
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -444,54 +348,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/80 p-4 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="project-title"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedProject(null);
-          }}
-        >
-          <div className="relative w-full max-w-4xl overflow-hidden border-4 border-white bg-[#dedbd2] text-[#090909] shadow-[12px_12px_0_#f02616]">
-            <button
-              className="absolute right-4 top-4 z-10 grid size-11 place-items-center border-2 border-white bg-black text-xl text-white transition hover:rotate-90"
-              onClick={() => setSelectedProject(null)}
-              aria-label="Close project"
-            >
-              ×
-            </button>
-            <div className="grid md:grid-cols-[1.2fr_0.8fr]">
-              <img
-                src={selectedProject.image}
-                alt=""
-                className="h-[320px] w-full object-cover grayscale contrast-125 md:h-[590px]"
-              />
-              <div className="flex flex-col justify-between p-7 md:p-10">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-black/50">
-                    {selectedProject.category} / {selectedProject.year}
-                  </p>
-                  <h3
-                    id="project-title"
-                    className="mt-5 text-5xl font-semibold leading-[0.9] tracking-[-0.055em]"
-                  >
-                    {selectedProject.title}
-                  </h3>
-                  <p className="mt-7 leading-relaxed text-black/65">
-                    {selectedProject.description}
-                  </p>
-                </div>
-                <p className="mt-10 border-t border-black/15 pt-5 text-xs font-bold uppercase tracking-[0.14em]">
-                  Direction · Design · Animation
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

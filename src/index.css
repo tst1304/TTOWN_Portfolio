@@ -177,6 +177,22 @@
   filter: grayscale(1) contrast(1.7);
 }
 
+.case-hero img {
+  filter: grayscale(1) contrast(1.45);
+}
+
+.case-hero::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 12px solid rgba(9, 9, 9, 0.18);
+  content: "";
+}
+
+.storyboard-sheet {
+  transform: rotate(0.35deg);
+}
+
 .headshot-frame {
   box-shadow: 12px 12px 0 #090909;
   transform: rotate(-1deg);
