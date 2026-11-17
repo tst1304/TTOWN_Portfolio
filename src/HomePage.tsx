@@ -246,7 +246,7 @@ export default function App() {
                 <br />
                 move since
                 <br />
-                2016
+                2001
               </span>
             </div>
           </div>
