@@ -2,41 +2,34 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { projects } from "./projectData";
 
-function Arrow({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      aria-hidden="true"
-    >
-      <path d="M5 19 19 5M8 5h11v11" />
-    </svg>
-  );
-}
+const asset = (name: string) => `/assets/${name}`;
 
 function PlayIcon({ playing }: { playing: boolean }) {
+  if (!playing) {
+    return <img src={asset("f28c1.svg")} alt="" className="size-full" />;
+  }
+
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      {playing ? (
-        <>
-          <path d="M7 5h4v14H7z" />
-          <path d="M14 5h4v14h-4z" />
-        </>
-      ) : (
-        <path d="m8 5 11 7-11 7V5Z" />
-      )}
+      <path d="M7 5h4v14H7z" />
+      <path d="M14 5h4v14h-4z" />
     </svg>
   );
 }
 
-export default function App() {
+const projectTiles = [
+  { project: projects[0], placement: "md:col-span-2 md:row-span-2" },
+  { project: projects[1], placement: "" },
+  { project: projects[2], placement: "" },
+  { project: projects[3], placement: "md:col-span-2" },
+  { project: projects[4], placement: "" },
+  { project: projects[5], placement: "" },
+  { project: projects[3], placement: "md:col-span-2", repeated: true },
+];
+
+export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [reelPlaying, setReelPlaying] = useState(false);
-
-  const closeMenu = () => setMenuOpen(false);
 
   return (
     <main className="grit-shell min-h-screen overflow-hidden bg-[#090909] text-[#e5e2da]">
@@ -45,10 +38,16 @@ export default function App() {
           <a
             href="#top"
             className="group flex items-center gap-3 text-[17px] font-black uppercase tracking-[-0.04em]"
-            aria-label="Sola studio home"
+            aria-label="T-Town Design home"
           >
-            <span className="relative block size-4 rotate-12 bg-[#f02616]" />
-            SOLA MOTION
+            <span className="relative block size-4 rotate-12 overflow-hidden bg-[#f02616]">
+              <img
+                src={asset("2193b.png")}
+                alt=""
+                className="absolute inset-0 size-full object-cover"
+              />
+            </span>
+            T-Town Design
           </a>
 
           <nav className="hidden items-center gap-8 text-[13px] font-semibold uppercase tracking-[0.12em] md:flex">
@@ -62,10 +61,10 @@ export default function App() {
               Contact
             </a>
             <a
-              className="punk-button bg-[#e5e2da] px-5 py-2.5 text-[#090909] transition hover:bg-[#f02616] hover:text-white"
-              href="mailto:hello@solamotion.com"
+              className="punk-button bg-[#e5e2da] px-5 py-2.5 font-mono text-[#090909] transition hover:bg-[#f02616] hover:text-white"
+              href="#work"
             >
-              Start a project
+              Featured project
             </a>
           </nav>
 
@@ -89,15 +88,16 @@ export default function App() {
         {menuOpen && (
           <nav className="border-t-2 border-white/30 bg-[#090909] px-5 py-8 md:hidden">
             <div className="flex flex-col gap-5 text-3xl font-semibold tracking-tight">
-              <a href="#work" onClick={closeMenu}>
-                Work
-              </a>
-              <a href="#about" onClick={closeMenu}>
-                About
-              </a>
-              <a href="#contact" onClick={closeMenu}>
-                Contact
-              </a>
+              {["work", "about", "contact"].map((section) => (
+                <a
+                  key={section}
+                  href={`#${section}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="capitalize"
+                >
+                  {section}
+                </a>
+              ))}
             </div>
           </nav>
         )}
@@ -107,23 +107,20 @@ export default function App() {
         <div
           className={`reel-bg absolute inset-x-0 bottom-0 top-[76px] overflow-hidden ${reelPlaying ? "is-playing" : ""}`}
         >
-          <img
-            src="https://images.unsplash.com/photo-1660585266731-8cb1b1162d70?auto=format&fit=crop&w=2400&q=90"
-            alt=""
-            className="h-full w-full object-cover opacity-70"
-          />
+          <img src={asset("71bc6.png")} alt="" className="h-full w-full object-cover opacity-70" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,15,.3)_0%,rgba(17,17,15,.02)_45%,rgba(17,17,15,.88)_100%)]" />
-          <div className="orb orb-a" />
-          <div className="orb orb-b" />
-          <div className="absolute inset-0 opacity-[0.07] noise" />
+          <div
+            className="absolute inset-0 opacity-[0.07]"
+            style={{ backgroundImage: `url(${asset("4e204.png")})` }}
+          />
         </div>
 
         <div className="relative mx-auto flex min-h-[844px] max-w-[1440px] flex-col justify-between px-5 py-10 md:px-10 md:py-14">
           <div className="flex items-start justify-between">
-            <p className="max-w-[240px] text-sm leading-relaxed text-white/70">
+            <p className="max-w-[240px] text-sm leading-[1.625] text-white/70">
               Independent motion designer &amp; director turning bright ideas into moving worlds.
             </p>
-            <p className="hidden text-right text-xs font-semibold uppercase leading-relaxed tracking-[0.16em] text-white/60 sm:block">
+            <p className="hidden text-right text-xs font-semibold uppercase leading-[1.625] tracking-[0.16em] text-white/60 sm:block">
               London / Everywhere
               <br />
               Available for select projects
@@ -134,13 +131,13 @@ export default function App() {
             <p className="tape-label mb-5 inline-block bg-[#f02616] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Motion &nbsp;·&nbsp; 3D &nbsp;·&nbsp; Direction
             </p>
-            <h1 className="max-w-[1100px] text-[clamp(4.2rem,11vw,10rem)] font-semibold leading-[0.78] tracking-[-0.075em]">
-              Ideas in
-              <br />
-              <span className="pl-[0.35em] font-serif font-normal italic text-[#f02616]">
-                motion.
-              </span>
-            </h1>
+            <h1 className="sr-only">Tyler Owniley</h1>
+            <div className="hero-name relative max-w-[1100px] border-b-[6px] border-[#f02616] pb-3">
+              <div className="grid grid-cols-[0.78fr_1.07fr] items-center gap-[8%]">
+                <img src={asset("bc233.svg")} alt="" className="w-full" />
+                <img src={asset("c49d2.svg")} alt="" className="w-full" />
+              </div>
+            </div>
           </div>
 
           <div className="flex items-end justify-between border-t border-white/25 pt-5">
@@ -162,7 +159,7 @@ export default function App() {
               </span>
             </button>
             <p className="hidden text-xs uppercase tracking-[0.14em] text-white/50 md:block">
-              Scroll to explore &nbsp;↓
+              Scroll to explore ↓
             </p>
           </div>
         </div>
@@ -178,37 +175,48 @@ export default function App() {
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-black/50">
                 01 / Selected work
               </p>
-              <h2 className="text-[clamp(3.5rem,8vw,7.5rem)] font-semibold leading-[0.85] tracking-[-0.065em]">
-                Recent <span className="font-serif font-normal italic">projects</span>
+              <h2 className="text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.85] tracking-[-0.065em]">
+                Work
               </h2>
             </div>
             <p className="hidden max-w-[270px] text-sm leading-relaxed text-black/60 lg:block">
-              A selection of moving images, brand worlds, and playful visual experiments.
+              A selection of featured work including 2D motion graphics, as well as 3D motion
+              graphics projects.
             </p>
           </div>
 
           <div className="grid auto-rows-[330px] grid-cols-1 gap-4 md:grid-cols-3 md:auto-rows-[300px]">
-            {projects.map((project, index) => (
+            {projectTiles.map(({ project, placement, repeated }, index) => (
               <Link
-                key={project.title}
+                key={`${project.slug}-${index}`}
                 to={`/work/${project.slug}`}
-                className={`project-card group relative overflow-hidden border-2 border-black text-left ${project.size}`}
+                className={`project-card group relative overflow-hidden border-2 border-black text-left ${placement}`}
                 aria-label={`View ${project.title} project`}
               >
-                <img
-                  src={project.image}
-                  alt={`${project.title} motion design project`}
-                  className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                />
+                {project.mask ? (
+                  <div className="grid h-full place-items-center bg-[#d8d5ce]">
+                    <div
+                      className="size-[62%]"
+                      style={{
+                        maskImage: `url(${project.mask})`,
+                        maskPosition: "center",
+                        maskRepeat: "no-repeat",
+                        maskSize: "contain",
+                      }}
+                    >
+                      <img src={project.image} alt="" className="size-full object-cover" />
+                    </div>
+                  </div>
+                ) : (
+                  <img
+                    src={project.image}
+                    alt={`${project.title} motion design project`}
+                    className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
-                <span className="absolute left-5 top-5 -rotate-2 bg-[#f02616] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white">
-                  0{index + 1}
-                </span>
-                <span
-                  className="absolute right-5 top-5 flex size-11 translate-y-2 rotate-6 items-center justify-center opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:-rotate-3 group-hover:opacity-100"
-                  style={{ backgroundColor: project.accent }}
-                >
-                  <Arrow className="size-5 text-black" />
+                <span className="absolute left-5 top-5 -rotate-2 border border-black bg-[#f02616] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-[4px_4px_0_#090909]">
+                  0{project.order}
                 </span>
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white md:p-7">
                   <span>
@@ -221,6 +229,7 @@ export default function App() {
                   </span>
                   <span className="text-xs text-white/60">{project.year}</span>
                 </span>
+                {repeated && <span className="sr-only">Featured again</span>}
               </Link>
             ))}
           </div>
@@ -231,13 +240,19 @@ export default function App() {
         id="about"
         className="paper-section relative border-t-[10px] border-[#f02616] bg-[#c8c5bd] px-5 py-24 text-[#090909] md:px-10 md:py-36"
       >
+        <img
+          src={asset("859ef.png")}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 w-[12%] opacity-30"
+        />
         <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
           <div className="relative">
             <div className="headshot-frame aspect-[4/5] overflow-hidden border-4 border-black">
               <img
-                src="https://images.unsplash.com/photo-1739341451895-9ada58f6255d?auto=format&fit=crop&w=1400&q=90"
-                alt="Sola, motion designer and creative director"
-                className="h-full w-full object-cover object-center grayscale"
+                src={asset("13729.svg")}
+                alt="Portrait placeholder for Tyler, motion designer"
+                className="h-full w-full object-cover"
               />
             </div>
             <div className="absolute -bottom-6 -right-2 grid size-28 -rotate-6 place-items-center border-2 border-black bg-[#f02616] text-center text-[10px] font-bold uppercase leading-relaxed tracking-[0.13em] text-white shadow-[8px_8px_0_#090909] md:-right-8 md:size-36">
@@ -256,24 +271,24 @@ export default function App() {
               <p className="mb-8 text-xs font-bold uppercase tracking-[0.18em] text-black/55">
                 02 / About me
               </p>
-              <h2 className="max-w-[740px] text-[clamp(3.3rem,6.5vw,7rem)] font-semibold leading-[0.86] tracking-[-0.065em]">
-                Hi, I’m <span className="font-serif font-normal italic text-[#f02616]">Sola.</span>
+              <h2 className="max-w-[740px] text-[clamp(3.3rem,6.5vw,7rem)] leading-[0.86] tracking-[-0.065em]">
+                Hi, I’m <span className="font-serif normal-case text-[#f02616]">Tyler.</span>
               </h2>
               <p className="mt-9 max-w-[680px] text-xl leading-[1.45] tracking-[-0.02em] md:text-3xl">
-                I create vivid motion systems, films, and visual identities for brands that want to
-                move differently.
+                “<em>Design that puts imagination into practice</em>” - I strive to have my work
+                fully display my imagination.
               </p>
               <p className="mt-7 max-w-[580px] text-base leading-relaxed text-black/65">
-                With a background spanning design, animation, and art direction, I love shaping
-                projects from the first sketch to the final frame. I collaborate with studios,
-                agencies, and ambitious teams around the world.
+                I’m a designer that focuses on motion graphics and 3D design. In my work I value
+                creativity and having fun the most. With every project I strive to make it
+                entertaining and thought provoking.
               </p>
             </div>
 
             <div className="mt-14 grid gap-8 border-t border-black/25 pt-7 sm:grid-cols-2">
               <div>
                 <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-black/45">
-                  Capabilities
+                  Skills
                 </p>
                 <p className="text-sm leading-7">
                   Creative direction · Motion identity
@@ -283,12 +298,12 @@ export default function App() {
               </div>
               <div>
                 <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-black/45">
-                  Selected clients
+                  Software
                 </p>
                 <p className="text-sm leading-7">
-                  Nike · Spotify · Adobe
+                  Cinema 4D · Blender · Adobe Creative Suite
                   <br />
-                  Netflix · Google · Squarespace
+                  Unreal Engine 5 · Touch Designer · Z-Brush
                 </p>
               </div>
             </div>
@@ -302,10 +317,10 @@ export default function App() {
             03 / Get in touch
           </p>
           <div className="mt-8 flex flex-col items-start justify-between gap-10 border-b border-white/15 pb-20 lg:flex-row lg:items-end">
-            <h2 className="max-w-[1000px] text-[clamp(3.6rem,8.7vw,8.5rem)] font-semibold leading-[0.84] tracking-[-0.07em]">
+            <h2 className="max-w-[1000px] text-[clamp(3.6rem,8.7vw,8.5rem)] leading-[0.84] tracking-[-0.07em]">
               Let’s make
               <br />
-              something <span className="font-serif font-normal italic text-[#f02616]">move.</span>
+              something <span className="font-serif normal-case text-[#f02616]">move.</span>
             </h2>
             <a
               href="mailto:hello@solamotion.com"
@@ -313,35 +328,24 @@ export default function App() {
             >
               Say hello
               <span className="grid size-11 place-items-center bg-[#090909] text-white">
-                <Arrow className="size-5 transition group-hover:rotate-45" />
+                <img
+                  src={asset("a3e18.svg")}
+                  alt=""
+                  className="size-5 transition group-hover:rotate-45"
+                />
               </span>
             </a>
           </div>
           <div className="flex flex-col gap-7 pt-8 text-xs uppercase tracking-[0.12em] text-white/50 sm:flex-row sm:items-center sm:justify-between">
             <p>© 2025 Sola Motion Studio</p>
             <div className="flex gap-6">
-              <a
-                href="https://www.instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white"
-              >
+              <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
                 Instagram
               </a>
-              <a
-                href="https://www.behance.net"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white"
-              >
+              <a href="https://www.behance.net" target="_blank" rel="noreferrer">
                 Behance
               </a>
-              <a
-                href="https://vimeo.com"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white"
-              >
+              <a href="https://vimeo.com" target="_blank" rel="noreferrer">
                 Vimeo
               </a>
             </div>
