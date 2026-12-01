@@ -193,27 +193,11 @@ export default function HomePage() {
                 className={`project-card group relative overflow-hidden border-2 border-black text-left ${placement}`}
                 aria-label={`View ${project.title} project`}
               >
-                {project.mask ? (
-                  <div className="grid h-full place-items-center bg-[#d8d5ce]">
-                    <div
-                      className="size-[62%]"
-                      style={{
-                        maskImage: `url(${project.mask})`,
-                        maskPosition: "center",
-                        maskRepeat: "no-repeat",
-                        maskSize: "contain",
-                      }}
-                    >
-                      <img src={project.image} alt="" className="size-full object-cover" />
-                    </div>
-                  </div>
-                ) : (
-                  <img
-                    src={project.image}
-                    alt={`${project.title} motion design project`}
-                    className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
-                  />
-                )}
+                <img
+                  src={project.image}
+                  alt={`${project.title} motion design project`}
+                  className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
                 <span className="absolute left-5 top-5 -rotate-2 border border-black bg-[#f02616] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow-[4px_4px_0_#090909]">
                   0{project.order}

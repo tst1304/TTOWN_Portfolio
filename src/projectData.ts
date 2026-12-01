@@ -6,7 +6,6 @@ export type Project = {
   year: string;
   client: string;
   image: string;
-  mask?: string;
   description: string;
   overview: string;
   challenge: string;
@@ -36,20 +35,20 @@ export const projects: Project[] = [
   },
   {
     order: 2,
-    slug: "new-dimensions",
-    title: "New Dimensions",
-    category: "3D / CGI",
+    slug: "lyric-video",
+    title: "Lyric Video",
+    category: "Experimental",
     year: "2025",
     client: "Self-initiated",
-    image: "/assets/63d5d.svg",
-    mask: "/assets/8bcbd.svg",
-    description: "A looping study of impossible objects, material, and playful scale.",
+    image: "/assets/f8f0f.png",
+    description: "An experimental lyric video driven by kinetic type, color, and sound.",
     overview:
-      "New Dimensions began as an experiment in reducing dimensional forms to their clearest silhouettes and movements.",
+      "Lyric Video turns a vocal performance into a vivid sequence of oversized typography, pulsing light, and shifting texture.",
     challenge:
-      "The imagery needed to feel physically convincing while remaining abstract and immediately readable.",
-    result: "A compact series of loops with a distinct material language and graphic presence.",
-    services: ["Concept", "3D design", "Look development", "Animation"],
+      "Every lyric needed to remain legible while moving with the energy and emotional peaks of the track.",
+    result:
+      "A bold, performance-led film where type behaves like image and every transition responds to the music.",
+    services: ["Concept", "Art direction", "Type animation", "Compositing"],
     credits: ["Design & direction — Tyler", "Production — T-Town Design"],
   },
   {
@@ -59,7 +58,7 @@ export const projects: Project[] = [
     category: "Title Sequence",
     year: "2026",
     client: "Independent",
-    image: "/assets/d75a5.png",
+    image: "/assets/9ad02.png",
     description: "A surreal title sequence built from soft forms and vivid synthetic materials.",
     overview:
       "End Of The World uses organic 3D forms to build an uncanny visual world that shifts between calm and unease.",
