@@ -229,6 +229,22 @@
   transform: translateY(-8px);
 }
 
+.hero-controls {
+  transition:
+    opacity 400ms ease,
+    transform 500ms ease;
+}
+
+.hero-content.is-playing .hero-controls {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(calc(100% + 56px));
+}
+
+.reel-bg.is-playing .reel-media {
+  cursor: pointer;
+}
+
 .hero-name {
   aspect-ratio: 1100 / 221;
 }

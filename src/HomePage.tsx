@@ -115,7 +115,10 @@ export default function HomePage() {
         )}
       </header>
 
-      <section id="top" className="relative min-h-[920px] pt-[76px] md:min-h-[880px]">
+      <section
+        id="top"
+        className="relative min-h-[920px] overflow-hidden pt-[76px] md:min-h-[880px]"
+      >
         <div
           className={`reel-bg absolute inset-x-0 bottom-0 top-[76px] overflow-hidden ${reelPlaying ? "is-playing" : ""}`}
         >
@@ -128,6 +131,7 @@ export default function HomePage() {
             onPlay={() => setReelPlaying(true)}
             onPause={() => setReelPlaying(false)}
             onEnded={() => setReelPlaying(false)}
+            onClick={reelPlaying ? toggleReel : undefined}
             aria-hidden="true"
           >
             <source src={asset("sola-showreel.mp4")} type="video/mp4" />
@@ -166,7 +170,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="flex items-end justify-between border-t border-white/25 pt-5">
+          <div className="hero-controls flex items-end justify-between border-t border-white/25 pt-5">
             <button
               className="group flex items-center gap-4 text-left"
               onClick={toggleReel}
@@ -184,7 +188,7 @@ export default function HomePage() {
                 <span className="mt-1 block text-xs text-white/60">01:24 min — sound on</span>
               </span>
             </button>
-            <p className="hero-fade hidden text-xs uppercase tracking-[0.14em] text-white/50 md:block">
+            <p className="hidden text-xs uppercase tracking-[0.14em] text-white/50 md:block">
               Scroll to explore ↓
             </p>
           </div>
