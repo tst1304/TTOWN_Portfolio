@@ -217,6 +217,18 @@
   animation: reel-orb-b 5s ease-in-out infinite alternate;
 }
 
+.hero-fade {
+  transition:
+    opacity 500ms ease,
+    transform 500ms ease;
+}
+
+.hero-content.is-playing .hero-fade {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
 .hero-name {
   aspect-ratio: 1100 / 221;
 }

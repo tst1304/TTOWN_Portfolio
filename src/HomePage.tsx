@@ -139,8 +139,10 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="relative mx-auto flex min-h-[844px] max-w-[1440px] flex-col justify-between px-5 py-10 md:px-10 md:py-14">
-          <div className="flex items-start justify-between">
+        <div
+          className={`hero-content relative mx-auto flex min-h-[844px] max-w-[1440px] flex-col justify-between px-5 py-10 md:px-10 md:py-14 ${reelPlaying ? "is-playing" : ""}`}
+        >
+          <div className="hero-fade flex items-start justify-between">
             <p className="max-w-[240px] text-sm leading-[1.625] text-white/70">
               Independent motion designer &amp; director turning bright ideas into moving worlds.
             </p>
@@ -151,7 +153,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="py-12">
+          <div className="hero-fade py-12">
             <p className="tape-label mb-5 inline-block bg-[#f02616] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Motion &nbsp;·&nbsp; 3D &nbsp;·&nbsp; Direction
             </p>
@@ -182,7 +184,7 @@ export default function HomePage() {
                 <span className="mt-1 block text-xs text-white/60">01:24 min — sound on</span>
               </span>
             </button>
-            <p className="hidden text-xs uppercase tracking-[0.14em] text-white/50 md:block">
+            <p className="hero-fade hidden text-xs uppercase tracking-[0.14em] text-white/50 md:block">
               Scroll to explore ↓
             </p>
           </div>
