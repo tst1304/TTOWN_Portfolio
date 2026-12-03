@@ -37,10 +37,21 @@ export default function HomePage() {
     if (!reel) return;
 
     if (reel.paused) {
+      reel.muted = false;
+      reel.volume = 1;
       void reel.play().catch(() => setReelPlaying(false));
     } else {
       reel.pause();
     }
+  };
+
+  const handleReelEnded = () => {
+    const reel = reelRef.current;
+    if (reel) {
+      reel.currentTime = 0;
+      reel.load();
+    }
+    setReelPlaying(false);
   };
 
   return (
@@ -125,20 +136,20 @@ export default function HomePage() {
           <video
             ref={reelRef}
             className="reel-media h-full w-full object-cover opacity-70"
-            poster={asset("71bc6.png")}
+            poster={asset("sola-showreel-poster.jpg")}
             preload="metadata"
             playsInline
             onPlay={() => setReelPlaying(true)}
             onPause={() => setReelPlaying(false)}
-            onEnded={() => setReelPlaying(false)}
+            onEnded={handleReelEnded}
             onClick={reelPlaying ? toggleReel : undefined}
             aria-hidden="true"
           >
             <source src={asset("sola-showreel.mp4")} type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,15,.3)_0%,rgba(17,17,15,.02)_45%,rgba(17,17,15,.88)_100%)]" />
+          <div className="reel-gradient pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,15,.3)_0%,rgba(17,17,15,.02)_45%,rgba(17,17,15,.88)_100%)]" />
           <div
-            className="absolute inset-0 opacity-[0.07]"
+            className="pointer-events-none absolute inset-0 opacity-[0.07]"
             style={{ backgroundImage: `url(${asset("4e204.png")})` }}
           />
         </div>

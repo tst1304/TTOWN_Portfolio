@@ -206,7 +206,15 @@
 
 .reel-bg.is-playing .reel-media {
   filter: contrast(1.18) brightness(0.74);
-  transform: scale(1.1) rotate(-1.5deg);
+  transform: scale(1.1);
+}
+
+.reel-gradient {
+  transition: opacity 500ms ease;
+}
+
+.reel-bg.is-playing .reel-gradient {
+  opacity: 0;
 }
 
 .reel-bg.is-playing .orb-a {
