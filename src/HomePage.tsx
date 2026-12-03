@@ -131,9 +131,9 @@ export default function HomePage() {
             <p className="tape-label mb-5 inline-block bg-[#f02616] px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white">
               Motion &nbsp;·&nbsp; 3D &nbsp;·&nbsp; Direction
             </p>
-            <h1 className="sr-only">Tyler Owniley</h1>
-            <div className="hero-name relative max-w-[1100px] border-b-[6px] border-[#f02616] pb-3">
-              <div className="grid grid-cols-[0.78fr_1.07fr] items-center gap-[8%]">
+            <h1 className="sr-only">Tyler Connley</h1>
+            <div className="hero-name relative max-w-[1100px]">
+              <div className="hero-name-art absolute grid grid-cols-[39.53%_51.29%] items-center gap-[9.18%]">
                 <img src={asset("bc233.svg")} alt="" className="w-full" />
                 <img src={asset("c49d2.svg")} alt="" className="w-full" />
               </div>
