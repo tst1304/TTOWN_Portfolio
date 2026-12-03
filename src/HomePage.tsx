@@ -128,7 +128,8 @@ export default function HomePage() {
 
       <section
         id="top"
-        className="relative min-h-[920px] overflow-hidden pt-[76px] md:min-h-[880px]"
+        className={`relative min-h-[920px] overflow-hidden pt-[76px] md:min-h-[880px] ${reelPlaying ? "cursor-pointer" : ""}`}
+        onClick={reelPlaying ? toggleReel : undefined}
       >
         <div
           className={`reel-bg absolute inset-x-0 bottom-0 top-[76px] overflow-hidden ${reelPlaying ? "is-playing" : ""}`}
@@ -142,7 +143,6 @@ export default function HomePage() {
             onPlay={() => setReelPlaying(true)}
             onPause={() => setReelPlaying(false)}
             onEnded={handleReelEnded}
-            onClick={reelPlaying ? toggleReel : undefined}
             aria-hidden="true"
           >
             <source src={asset("sola-showreel.mp4")} type="video/mp4" />
@@ -184,7 +184,10 @@ export default function HomePage() {
           <div className="hero-controls flex items-end justify-between border-t border-white/25 pt-5">
             <button
               className="group flex items-center gap-4 text-left"
-              onClick={toggleReel}
+              onClick={(event) => {
+                event.stopPropagation();
+                toggleReel();
+              }}
               aria-label={reelPlaying ? "Pause showreel" : "Play showreel"}
             >
               <span className="flex size-14 rotate-3 items-center justify-center bg-[#f02616] text-white transition duration-300 group-hover:-rotate-3 group-hover:scale-110 md:size-16">

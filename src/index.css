@@ -249,10 +249,6 @@
   transform: translateY(calc(100% + 56px));
 }
 
-.reel-bg.is-playing .reel-media {
-  cursor: pointer;
-}
-
 .hero-name {
   aspect-ratio: 1100 / 221;
 }
