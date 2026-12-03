@@ -198,13 +198,13 @@
   background: radial-gradient(circle, #f02616, #850900 35%, transparent 70%);
 }
 
-.reel-bg img {
+.reel-bg .reel-media {
   transition:
     filter 700ms ease,
     transform 12s ease;
 }
 
-.reel-bg.is-playing img {
+.reel-bg.is-playing .reel-media {
   filter: contrast(1.18) brightness(0.74);
   transform: scale(1.1) rotate(-1.5deg);
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { projects } from "./projectData";
 
@@ -30,6 +30,18 @@ const projectTiles = [
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [reelPlaying, setReelPlaying] = useState(false);
+  const reelRef = useRef<HTMLVideoElement>(null);
+
+  const toggleReel = () => {
+    const reel = reelRef.current;
+    if (!reel) return;
+
+    if (reel.paused) {
+      void reel.play().catch(() => setReelPlaying(false));
+    } else {
+      reel.pause();
+    }
+  };
 
   return (
     <main className="grit-shell min-h-screen overflow-hidden bg-[#090909] text-[#e5e2da]">
@@ -107,7 +119,19 @@ export default function HomePage() {
         <div
           className={`reel-bg absolute inset-x-0 bottom-0 top-[76px] overflow-hidden ${reelPlaying ? "is-playing" : ""}`}
         >
-          <img src={asset("71bc6.png")} alt="" className="h-full w-full object-cover opacity-70" />
+          <video
+            ref={reelRef}
+            className="reel-media h-full w-full object-cover opacity-70"
+            poster={asset("71bc6.png")}
+            preload="metadata"
+            playsInline
+            onPlay={() => setReelPlaying(true)}
+            onPause={() => setReelPlaying(false)}
+            onEnded={() => setReelPlaying(false)}
+            aria-hidden="true"
+          >
+            <source src={asset("sola-showreel.mp4")} type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,15,.3)_0%,rgba(17,17,15,.02)_45%,rgba(17,17,15,.88)_100%)]" />
           <div
             className="absolute inset-0 opacity-[0.07]"
@@ -143,7 +167,7 @@ export default function HomePage() {
           <div className="flex items-end justify-between border-t border-white/25 pt-5">
             <button
               className="group flex items-center gap-4 text-left"
-              onClick={() => setReelPlaying((playing) => !playing)}
+              onClick={toggleReel}
               aria-label={reelPlaying ? "Pause showreel" : "Play showreel"}
             >
               <span className="flex size-14 rotate-3 items-center justify-center bg-[#f02616] text-white transition duration-300 group-hover:-rotate-3 group-hover:scale-110 md:size-16">
