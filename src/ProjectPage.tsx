@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router";
-import { processImages, projects } from "./projectData";
+import { caseStudyAssets, type ProjectMedia } from "./caseStudyAssets";
+import { projects } from "./projectData";
 
 function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -17,17 +18,53 @@ function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
+function Media({
+  media,
+  className = "",
+}: {
+  media: ProjectMedia;
+  className?: string;
+}) {
+  const style = media.objectPosition ? { objectPosition: media.objectPosition } : undefined;
+
+  if (media.type === "video") {
+    return (
+      <video
+        src={media.src}
+        poster={media.poster}
+        aria-label={media.alt}
+        className={className}
+        style={style}
+        controls
+        playsInline
+        preload="metadata"
+      />
+    );
+  }
+
+  return <img src={media.src} alt={media.alt} className={className} style={style} />;
+}
+
 export default function ProjectPage() {
   const { slug } = useParams();
   const projectIndex = projects.findIndex((item) => item.slug === slug);
   const project = projects[projectIndex];
   const nextProject = projects[(projectIndex + 1) % projects.length];
+  const media = project ? caseStudyAssets[project.slug] : undefined;
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
 
   if (!project) return <Navigate to="/" replace />;
+
+  const projectMedia = media ?? {
+    hero: { src: project.image, alt: `Featured frame from ${project.title}` },
+    sketches: { src: project.image, alt: `${project.title} concept sketches` },
+    texture: { src: project.image, alt: `${project.title} texture exploration` },
+    storyboards: { src: project.image, alt: `${project.title} storyboards` },
+    gallery: [],
+  };
 
   return (
     <main className="grit-shell min-h-screen overflow-hidden bg-[#090909] text-[#e5e2da]">
@@ -67,11 +104,7 @@ export default function ProjectPage() {
             </p>
           </div>
           <div className="case-hero relative aspect-[4/5] overflow-hidden border-2 border-white/40 sm:aspect-[16/10] lg:aspect-[2/1]">
-            <img
-              src={project.image}
-              alt={`Featured frame from ${project.title}`}
-              className="h-full w-full object-cover"
-            />
+            <Media media={projectMedia.hero} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             <span className="absolute bottom-5 left-5 bg-[#e5e2da] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-black">
               Featured image / 01
@@ -158,9 +191,8 @@ export default function ProjectPage() {
           <div className="grid gap-5 lg:grid-cols-12">
             <figure className="lg:col-span-7">
               <div className="aspect-[4/3] overflow-hidden border-2 border-white/30 bg-white">
-                <img
-                  src={processImages.sketches}
-                  alt="Black and white abstract sketches used during concept development"
+                <Media
+                  media={projectMedia.sketches}
                   className="h-full w-full object-cover grayscale contrast-125"
                 />
               </div>
@@ -171,9 +203,8 @@ export default function ProjectPage() {
             </figure>
             <figure className="lg:col-span-5 lg:mt-28">
               <div className="aspect-[4/3] overflow-hidden border-2 border-white/30">
-                <img
-                  src={processImages.texture}
-                  alt="Red and black texture exploration"
+                <Media
+                  media={projectMedia.texture}
                   className="h-full w-full object-cover grayscale contrast-150 transition duration-500 hover:grayscale-0"
                 />
               </div>
@@ -204,9 +235,8 @@ export default function ProjectPage() {
               </p>
             </div>
             <div className="storyboard-sheet border-4 border-black bg-[#e5e2da] p-3 shadow-[10px_10px_0_#f02616] md:p-6">
-              <img
-                src={processImages.storyboards}
-                alt="A grid-like black and white storyboard texture"
+              <Media
+                media={projectMedia.storyboards}
                 className="aspect-[16/10] w-full object-cover grayscale contrast-150"
               />
               <div className="mt-4 grid grid-cols-3 gap-3 font-mono text-[9px] uppercase tracking-[0.12em] text-black/50 md:grid-cols-6">
@@ -227,6 +257,30 @@ export default function ProjectPage() {
           </div>
         </div>
       </section>
+
+      {projectMedia.gallery.length > 0 && (
+        <section className="bg-[#090909] px-5 py-20 md:px-10 md:py-28">
+          <div className="mx-auto max-w-[1440px]">
+            <p className="mb-8 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#f02616]">
+              Additional project media
+            </p>
+            <div className="grid gap-6 md:grid-cols-2">
+              {projectMedia.gallery.map((item, index) => (
+                <figure key={`${item.src}-${index}`}>
+                  <div className="aspect-[16/10] overflow-hidden border-2 border-white/30 bg-black">
+                    <Media media={item} className="h-full w-full object-cover" />
+                  </div>
+                  {item.caption && (
+                    <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.15em] text-white/45">
+                      {item.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="bg-[#f02616] px-5 py-20 text-white md:px-10 md:py-28">
         <div className="mx-auto max-w-[1440px]">

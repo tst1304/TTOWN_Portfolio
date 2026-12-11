@@ -140,9 +140,3 @@ export const projects: Project[] = [
     credits: ["Design & animation — Tyler", "Production — T-Town Design"],
   },
 ];
-
-export const processImages = {
-  sketches: "/assets/0e8f8.png",
-  storyboards: "/assets/d75a5.png",
-  texture: "/assets/f5dbc.png",
-};
