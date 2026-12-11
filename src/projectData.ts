@@ -17,7 +17,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     order: 1,
-    slug: "grey-area",
+    slug: "kinetic-bloom",
     title: "Grey Area",
     category: "Title Sequence",
     year: "2025",
