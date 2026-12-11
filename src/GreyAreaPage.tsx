@@ -1,8 +1,21 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import SiteHeader from "./SiteHeader";
 
 const greyAsset = (name: string) => `/assets/grey-area/${name}`;
+
+function PlayIcon({ playing }: { playing: boolean }) {
+  return playing ? (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M7 5h4v14H7z" />
+      <path d="M14 5h4v14h-4z" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="m8 5 11 7-11 7V5Z" />
+    </svg>
+  );
+}
 
 type StudySectionProps = {
   eyebrow: string;
@@ -56,9 +69,34 @@ function StudySection({
 }
 
 export default function GreyAreaPage() {
+  const [reelPlaying, setReelPlaying] = useState(false);
+  const reelRef = useRef<HTMLVideoElement>(null);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const toggleReel = () => {
+    const reel = reelRef.current;
+    if (!reel) return;
+
+    if (reel.paused) {
+      reel.muted = false;
+      reel.volume = 1;
+      void reel.play().catch(() => setReelPlaying(false));
+    } else {
+      reel.pause();
+    }
+  };
+
+  const handleReelEnded = () => {
+    const reel = reelRef.current;
+    if (reel) {
+      reel.currentTime = 0;
+      reel.load();
+    }
+    setReelPlaying(false);
+  };
 
   return (
     <main className="grit-shell min-h-screen overflow-hidden bg-[#090909] text-[#e5e2da]">
@@ -82,11 +120,56 @@ export default function GreyAreaPage() {
               packed spy thriller inspired by the likes of James Bond.
             </p>
           </div>
-          <div className="case-hero noise relative mt-10 aspect-[4/3] overflow-hidden border-2 border-white/40 bg-[#080808] sm:aspect-[16/9] lg:aspect-[2/1]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,.025),transparent_58%)]" />
-            <span className="absolute bottom-5 left-5 bg-[#e5e2da] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-black">
-              Featured image / 01
-            </span>
+          <div
+            className={`grey-reel case-hero noise relative mt-10 aspect-[4/3] overflow-hidden border-2 border-white/40 bg-[#080808] sm:aspect-[16/9] lg:aspect-[2/1] ${
+              reelPlaying ? "is-playing cursor-pointer" : ""
+            }`}
+            onClick={reelPlaying ? toggleReel : undefined}
+          >
+            <video
+              ref={reelRef}
+              className="grey-reel-media h-full w-full object-cover"
+              poster={greyAsset("grey-area-title-sequence-poster.jpg")}
+              preload="metadata"
+              playsInline
+              onPlay={() => setReelPlaying(true)}
+              onPause={() => setReelPlaying(false)}
+              onEnded={handleReelEnded}
+              aria-hidden="true"
+            >
+              <source
+                src={greyAsset("grey-area-title-sequence.mp4")}
+                type="video/mp4"
+              />
+            </video>
+            <div className="grey-reel-gradient pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
+            <div className="grey-reel-overlay absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 md:p-7">
+              <button
+                className="group flex items-center gap-4 text-left"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  toggleReel();
+                }}
+                aria-label={reelPlaying ? "Pause Grey Area title sequence" : "Play Grey Area title sequence"}
+              >
+                <span className="flex size-14 rotate-3 items-center justify-center bg-[#f02616] text-white transition duration-300 group-hover:-rotate-3 group-hover:scale-110 md:size-16">
+                  <span className="size-5">
+                    <PlayIcon playing={reelPlaying} />
+                  </span>
+                </span>
+                <span>
+                  <span className="block text-sm font-bold uppercase tracking-[0.12em]">
+                    {reelPlaying ? "Pause sequence" : "Play title sequence"}
+                  </span>
+                  <span className="mt-1 block text-xs text-white/60">
+                    00:35 — sound on
+                  </span>
+                </span>
+              </button>
+              <span className="hidden bg-[#e5e2da] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-black sm:block">
+                Featured video / 01
+              </span>
+            </div>
           </div>
         </div>
       </section>
