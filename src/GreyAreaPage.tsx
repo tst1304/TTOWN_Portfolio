@@ -9,20 +9,31 @@ type StudySectionProps = {
   body: React.ReactNode;
   image: string;
   alt: string;
+  titleClassName: string;
   dark?: boolean;
 };
 
-function StudySection({ eyebrow, title, body, image, alt, dark = false }: StudySectionProps) {
+function StudySection({
+  eyebrow,
+  title,
+  body,
+  image,
+  alt,
+  titleClassName,
+  dark = false,
+}: StudySectionProps) {
   return (
     <section
       className={`case-paper px-5 py-20 md:px-10 md:py-28 ${dark ? "bg-[#090909] text-[#e5e2da]" : "bg-[#c8c5bd] text-[#090909]"}`}
     >
-      <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.4fr_1fr] lg:gap-10">
-        <div>
+      <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="min-w-0">
           <p className="mb-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#f02616]">
             {eyebrow}
           </p>
-          <h2 className="max-w-sm text-[clamp(3.1rem,5.5vw,5.4rem)] leading-[0.88] tracking-[-0.06em]">
+          <h2
+            className={`max-w-[332px] break-words leading-[0.92] tracking-[-4.224px] lg:leading-[61.952px] ${titleClassName}`}
+          >
             {title}
           </h2>
           <div
@@ -169,6 +180,7 @@ export default function GreyAreaPage() {
         dark
         eyebrow="02 / Background"
         title="Design inquiry"
+        titleClassName="text-[clamp(3.2rem,5.5vw,4.4rem)]"
         body="The design question of this project was how can I create a short motion graphics piece showing narrative while also fitting typography into the design."
         image={greyAsset("378b63398f235ff7.png")}
         alt="Black and white city storyboard for the Grey Area title sequence"
@@ -176,6 +188,7 @@ export default function GreyAreaPage() {
       <StudySection
         eyebrow="02 / Background"
         title="Main character"
+        titleClassName="text-[clamp(2.8rem,4.1vw,3.275rem)]"
         body="The main character of the series is a nameless spy only going by the callsign A460. He is a man with an unsavory past that he would rather forget. I chose to depict him in the title sequence without his face to signify his mysterious identity."
         image={greyAsset("31423d10e8ce29e4.png")}
         alt="Faceless spy character study"
@@ -184,6 +197,7 @@ export default function GreyAreaPage() {
         dark
         eyebrow="02 / Background"
         title="Setting"
+        titleClassName="text-[clamp(3.2rem,5.5vw,4.4rem)]"
         body="The show takes place in a fictional universe mirroring our own 60’s cold war era. Two great nations engage in spycraft. High stakes action ensues without the knowledge of the public."
         image={greyAsset("378b63398f235ff7.png")}
         alt="Monochrome city setting exploration"
@@ -191,6 +205,7 @@ export default function GreyAreaPage() {
       <StudySection
         eyebrow="03 / Design Choices"
         title="Stylistic choices"
+        titleClassName="text-[clamp(2.9rem,4.8vw,3.8375rem)]"
         body={
           <>
             I decided to go with a black and white color palette to represent the two opposing
@@ -203,12 +218,12 @@ export default function GreyAreaPage() {
       />
 
       <section className="case-paper bg-[#c8c5bd] px-5 py-20 text-[#090909] md:px-10 md:py-28">
-        <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.4fr_1fr] lg:gap-10">
-          <div>
+        <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="min-w-0">
             <p className="mb-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#f02616]">
               03 / Design Choices
             </p>
-            <h2 className="text-[clamp(3.2rem,5.5vw,5.4rem)] leading-[0.88] tracking-[-0.06em]">
+            <h2 className="max-w-[332px] text-[clamp(3rem,4.25vw,3.4rem)] leading-[0.92] tracking-[-4.224px] lg:leading-[61.952px]">
               Reference
             </h2>
             <p className="mt-7 max-w-sm leading-[1.625] text-black/60">
@@ -252,6 +267,7 @@ export default function GreyAreaPage() {
         dark
         eyebrow="04 / Details"
         title="Shot Breakdown"
+        titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
         body="I decided to start the animation with swirls coming off the screen to form a gun barrel. This introduces an homage to the famous 007 shot while making the transition my own."
         image={greyAsset("61b9a8cea8981b63.png")}
         alt="Animated gun barrel shot breakdown"
@@ -260,6 +276,7 @@ export default function GreyAreaPage() {
         dark
         eyebrow="04 / Details"
         title="Shot Breakdown"
+        titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
         body="For this shot I decided on an action pose for the main character. I left open space for typography. It then cuts to the gun that he is holding, where it fires and more type appears."
         image={greyAsset("280289f78f5e9c67.png")}
         alt="Animated main character shot breakdown"
@@ -268,6 +285,7 @@ export default function GreyAreaPage() {
         dark
         eyebrow="04 / Details"
         title="Shot Breakdown"
+        titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
         body="This shot shows a military style jeep that the main character steals on one of his missions in order to escape. An explosion visually depicts the danger that he faces."
         image={greyAsset("694346b9138da9fb.png")}
         alt="Animated vehicle shot breakdown"
@@ -276,6 +294,7 @@ export default function GreyAreaPage() {
         dark
         eyebrow="04 / Details"
         title="Shot Breakdown"
+        titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
         body="This shot shows an abstracted depiction of the city where most of the show takes place. I used more camera movement here because it is where the music picks up."
         image={greyAsset("ac6466536f4cc2de.png")}
         alt="Animated city shot breakdown"
