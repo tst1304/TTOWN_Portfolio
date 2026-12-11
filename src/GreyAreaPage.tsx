@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router";
+import SiteHeader from "./SiteHeader";
 
 const greyAsset = (name: string) => `/assets/grey-area/${name}`;
 
@@ -61,25 +62,7 @@ export default function GreyAreaPage() {
 
   return (
     <main className="grit-shell min-h-screen overflow-hidden bg-[#090909] text-[#e5e2da]">
-      <header className="fixed inset-x-0 top-0 z-40 border-b-2 border-white/30 bg-[#090909]/95">
-        <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 md:px-10">
-          <Link
-            to="/"
-            className="group flex items-center gap-3 text-[17px] font-black uppercase tracking-[-0.04em]"
-            aria-label="Sola Motion home"
-          >
-            <span className="block size-4 rotate-12 bg-[#f02616]" />
-            Sola Motion
-          </Link>
-          <Link
-            to="/#work"
-            className="group flex items-center gap-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-white/70 transition hover:text-white"
-          >
-            <span className="text-[#f02616] transition group-hover:-translate-x-1">←</span>
-            All work
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="px-5 pb-20 pt-40 md:px-10 md:pt-40">
         <div className="mx-auto max-w-[1440px]">
