@@ -24,7 +24,7 @@ const projectTiles = [
   { project: projects[3], placement: "md:col-span-2" },
   { project: projects[4], placement: "" },
   { project: projects[5], placement: "" },
-  { project: projects[3], placement: "md:col-span-2", repeated: true },
+  { project: projects[6], placement: "md:col-span-2" },
 ];
 
 export default function HomePage() {
@@ -230,7 +230,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid auto-rows-[330px] grid-cols-1 gap-4 md:grid-cols-3 md:auto-rows-[300px]">
-            {projectTiles.map(({ project, placement, repeated }, index) => (
+            {projectTiles.map(({ project, placement }, index) => (
               <Link
                 key={`${project.slug}-${index}`}
                 to={`/work/${project.slug}`}
@@ -257,7 +257,6 @@ export default function HomePage() {
                   </span>
                   <span className="text-xs text-white/60">{project.year}</span>
                 </span>
-                {repeated && <span className="sr-only">Featured again</span>}
               </Link>
             ))}
           </div>
@@ -278,8 +277,8 @@ export default function HomePage() {
           <div className="relative">
             <div className="headshot-frame aspect-[4/5] overflow-hidden border-4 border-black">
               <img
-                src={asset("13729.svg")}
-                alt="Portrait placeholder for Tyler, motion designer"
+                src={asset("5ad70dbdc07b5542.png")}
+                alt="Tyler Townley, motion designer and creative director"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -365,13 +364,13 @@ export default function HomePage() {
             </a>
           </div>
           <div className="flex flex-col gap-7 pt-8 text-xs uppercase tracking-[0.12em] text-white/50 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2025 Sola Motion Studio</p>
+            <p>2026 Tyler TOwnley Design</p>
             <div className="flex gap-6">
               <a href="https://www.instagram.com" target="_blank" rel="noreferrer">
                 Instagram
               </a>
-              <a href="https://www.behance.net" target="_blank" rel="noreferrer">
-                Behance
+              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">
+                LinkedIN
               </a>
               <a href="https://vimeo.com" target="_blank" rel="noreferrer">
                 Vimeo

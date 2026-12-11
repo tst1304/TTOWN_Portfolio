@@ -75,7 +75,7 @@ export const projects: Project[] = [
     category: "Thesis Project",
     year: "2027",
     client: "Airplane Museum",
-    image: "/assets/39f01.png",
+    image: "/assets/8ea8ef473f08fb19.png",
     description: "An atmospheric identity and spatial motion study for an aviation collection.",
     overview:
       "Airplane Museum explores how archival material and contemporary motion can make a historic collection feel present.",
@@ -88,19 +88,20 @@ export const projects: Project[] = [
   },
   {
     order: 5,
-    slug: "play-form",
-    title: "Play / Form",
-    category: "Motion Identity",
-    year: "2023",
-    client: "Play / Form",
-    image: "/assets/7ffb1.png",
-    description: "A bold motion toolkit built from a playful cast of geometric characters.",
+    slug: "luxury-car",
+    title: "Luxury Car",
+    category: "Commercial",
+    year: "2026",
+    client: "Luxury Car",
+    image: "/assets/c4914fdb5bc1fb75.png",
+    description: "A cinematic automotive film shaped by controlled light, shadow, and motion.",
     overview:
-      "Play / Form turns basic shapes into curious characters that bump, stretch, and learn from one another.",
+      "Luxury Car uses precise lighting and restrained camera movement to reveal an automotive form with confidence and atmosphere.",
     challenge:
-      "The system needed to remain simple to use while holding enough personality to support a broad identity.",
-    result: "A compact cast, motion guide, and library of scenes with warmth and consistency.",
-    services: ["Motion identity", "Character design", "Animation", "Guidelines"],
+      "The film needed to communicate detail and performance while keeping the vehicle’s full silhouette deliberately withheld.",
+    result:
+      "A polished commercial sequence that balances premium product detail with a dark, cinematic visual language.",
+    services: ["Art direction", "3D animation", "Lighting", "Compositing"],
     credits: ["Design & direction — Tyler", "Production — T-Town Design"],
   },
   {
@@ -110,7 +111,7 @@ export const projects: Project[] = [
     category: "Environment Design",
     year: "2026",
     client: "Santa Fe",
-    image: "/assets/f5dbc.png",
+    image: "/assets/ff02d88fed5f3d63.png",
     description: "An environment-led visual study pairing architecture, history, and atmosphere.",
     overview:
       "Santa Fe - 1910 builds a quiet visual narrative from landscape, architecture, and archival references.",
@@ -119,6 +120,24 @@ export const projects: Project[] = [
     result: "A restrained environment system with a cinematic, contemporary point of view.",
     services: ["Environment design", "Art direction", "3D design", "Animation"],
     credits: ["Design & direction — Tyler", "Production — T-Town Design"],
+  },
+  {
+    order: 7,
+    slug: "animated-logo",
+    title: "Animated Logo",
+    category: "3d Animation",
+    year: "2025",
+    client: "Independent",
+    image: "/assets/c6c77f7a9fba494d.png",
+    description: "A graphic logo animation built from spiraling rhythm, contrast, and depth.",
+    overview:
+      "Animated Logo turns a compact identity mark into an energetic 3D sequence of repeated forms and sweeping motion.",
+    challenge:
+      "The animation needed to feel dimensional and fast without losing the clarity of the original graphic mark.",
+    result:
+      "A vivid identity sting with a precise visual rhythm and a bold red, black, and white finish.",
+    services: ["Art direction", "3D animation", "Motion design", "Compositing"],
+    credits: ["Design & animation — Tyler", "Production — T-Town Design"],
   },
 ];
 
