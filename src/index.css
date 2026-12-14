@@ -210,6 +210,15 @@
   transition: opacity 500ms ease;
 }
 
+.grey-reel::after {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  border: 12px solid rgb(9, 9, 9);
+  content: "";
+  pointer-events: none;
+}
+
 .grey-reel-gradient,
 .grey-reel-overlay {
   transition:

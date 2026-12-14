@@ -24,8 +24,15 @@ type StudySectionProps = {
   image: string;
   alt: string;
   titleClassName: string;
+  frameTone: "dark" | "light-black" | "light-ink";
   dark?: boolean;
 };
+
+const frameToneClasses = {
+  dark: "border-[#c8c5bd] bg-[#090909]",
+  "light-black": "border-[#000000] bg-[#e5e2da]",
+  "light-ink": "border-[#090909] bg-[#e5e2da]",
+} as const;
 
 function StudySection({
   eyebrow,
@@ -34,6 +41,7 @@ function StudySection({
   image,
   alt,
   titleClassName,
+  frameTone,
   dark = false,
 }: StudySectionProps) {
   return (
@@ -57,9 +65,7 @@ function StudySection({
           </div>
         </div>
         <div
-          className={`case-board overflow-hidden border-4 p-3 shadow-[10px_10px_0_#f02616] md:p-6 ${
-            dark ? "border-[#c8c5bd] bg-[#090909]" : "border-black bg-[#e5e2da]"
-          }`}
+          className={`case-board overflow-hidden border-4 p-3 shadow-[10px_10px_0_#f02616] md:p-6 ${frameToneClasses[frameTone]}`}
         >
           <img src={image} alt={alt} className="aspect-[16/10] w-full object-cover" />
         </div>
@@ -121,7 +127,7 @@ export default function GreyAreaPage() {
             </p>
           </div>
           <div
-            className={`grey-reel case-hero noise relative mt-10 aspect-[4/3] overflow-hidden border-2 border-white/40 bg-[#080808] sm:aspect-[16/9] lg:aspect-[2/1] ${
+            className={`grey-reel case-hero noise relative mt-10 aspect-[4/3] overflow-hidden border-2 border-[#ffffff] bg-[#080808] sm:aspect-[16/9] lg:aspect-[2/1] ${
               reelPlaying ? "is-playing cursor-pointer" : ""
             }`}
             onClick={reelPlaying ? toggleReel : undefined}
@@ -244,6 +250,7 @@ export default function GreyAreaPage() {
 
       <StudySection
         dark
+        frameTone="light-black"
         eyebrow="02 / Background"
         title="Design inquiry"
         titleClassName="text-[clamp(3.2rem,5.5vw,4.4rem)]"
@@ -252,6 +259,7 @@ export default function GreyAreaPage() {
         alt="Black and white city storyboard for the Grey Area title sequence"
       />
       <StudySection
+        frameTone="dark"
         eyebrow="02 / Background"
         title="Main character"
         titleClassName="text-[clamp(2.8rem,4.1vw,3.275rem)]"
@@ -261,6 +269,7 @@ export default function GreyAreaPage() {
       />
       <StudySection
         dark
+        frameTone="light-black"
         eyebrow="02 / Background"
         title="Setting"
         titleClassName="text-[clamp(3.2rem,5.5vw,4.4rem)]"
@@ -269,6 +278,7 @@ export default function GreyAreaPage() {
         alt="Monochrome city setting exploration"
       />
       <StudySection
+        frameTone="dark"
         eyebrow="03 / Design Choices"
         title="Stylistic choices"
         titleClassName="text-[clamp(2.9rem,4.8vw,3.8375rem)]"
@@ -297,8 +307,8 @@ export default function GreyAreaPage() {
               centered around a James Bond style spy thriller.
             </p>
           </div>
-          <div className="case-board overflow-hidden border-4 border-black bg-[#6e6e6e] p-3 shadow-[10px_10px_0_#f02616] md:p-6">
-            <div className="grid aspect-[16/10] grid-cols-4 grid-rows-2 gap-2">
+          <div className="case-board overflow-hidden border-4 border-[#c8c5bd] bg-[#090909] p-3 shadow-[10px_10px_0_#f02616] md:p-6">
+            <div className="grid aspect-[16/10] grid-cols-4 grid-rows-2 gap-2 bg-[#6e6e6e]">
               <img
                 src={greyAsset("b49ecee30e34182b.png")}
                 alt="Noir character reference"
@@ -331,6 +341,7 @@ export default function GreyAreaPage() {
 
       <StudySection
         dark
+        frameTone="light-ink"
         eyebrow="04 / Details"
         title="Shot Breakdown"
         titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
@@ -340,6 +351,7 @@ export default function GreyAreaPage() {
       />
       <StudySection
         dark
+        frameTone="light-black"
         eyebrow="04 / Details"
         title="Shot Breakdown"
         titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
@@ -349,6 +361,7 @@ export default function GreyAreaPage() {
       />
       <StudySection
         dark
+        frameTone="light-ink"
         eyebrow="04 / Details"
         title="Shot Breakdown"
         titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
@@ -358,6 +371,7 @@ export default function GreyAreaPage() {
       />
       <StudySection
         dark
+        frameTone="light-black"
         eyebrow="04 / Details"
         title="Shot Breakdown"
         titleClassName="text-[clamp(2.8rem,3.86vw,3.0875rem)]"
