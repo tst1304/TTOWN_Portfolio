@@ -12,7 +12,8 @@ export default defineConfig(({ mode }) => {
   const emitSourcemaps = mode === "development";
 
   return {
-    base: /TTOWN_Portfolio/,
+    base: "/TTOWN_Portfolio/",
+    publicDir: "public",
     build: {
       sourcemap: emitSourcemaps ? "inline" : false,
       minify: !emitSourcemaps,
