@@ -10,7 +10,8 @@ import siteConfiguration from "./.figma/make/site.json";
 export default defineConfig(({ 
   plugins: [react()],
   base: '/TTOWN_Portfolio /', //TTOWN_Portfolio 
-}) => {
+}) 
+=> {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === "development";
 
