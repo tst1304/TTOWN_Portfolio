@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
+import { homeHeroMedia } from "./homeMedia";
 import { projects } from "./projectData";
 import SiteHeader from "./SiteHeader";
 
@@ -28,8 +29,22 @@ const projectTiles = [
   { project: projects[6], placement: "md:col-span-2" },
 ];
 
+function formatReelDuration(duration: number | null) {
+  if (duration === null || !Number.isFinite(duration) || duration <= 0) {
+    return "Loading duration";
+  }
+
+  if (duration >= 60) {
+    const minutes = Math.round((duration / 60) * 10) / 10;
+    return `${minutes.toLocaleString(undefined, { maximumFractionDigits: 1 })} min`;
+  }
+
+  return `${Math.round(duration)} sec`;
+}
+
 export default function HomePage() {
   const [reelPlaying, setReelPlaying] = useState(false);
+  const [reelDuration, setReelDuration] = useState<number | null>(null);
   const reelRef = useRef<HTMLVideoElement>(null);
 
   const toggleReel = () => {
@@ -69,15 +84,16 @@ export default function HomePage() {
           <video
             ref={reelRef}
             className="reel-media h-full w-full object-cover opacity-70"
-            poster={asset("sola-showreel-poster.jpg")}
+            poster={homeHeroMedia.poster}
             preload="metadata"
             playsInline
+            onLoadedMetadata={(event) => setReelDuration(event.currentTarget.duration)}
             onPlay={() => setReelPlaying(true)}
             onPause={() => setReelPlaying(false)}
             onEnded={handleReelEnded}
             aria-hidden="true"
           >
-            <source src={asset("sola-showreel.mp4")} type="video/mp4" />
+            <source src={homeHeroMedia.src} type={homeHeroMedia.type} />
           </video>
           <div className="reel-gradient pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,15,.3)_0%,rgba(17,17,15,.02)_45%,rgba(17,17,15,.88)_100%)]" />
           <div
@@ -120,7 +136,7 @@ export default function HomePage() {
                 event.stopPropagation();
                 toggleReel();
               }}
-              aria-label={reelPlaying ? "Pause showreel" : "Play showreel"}
+              aria-label={reelPlaying ? "Pause sizzle reel" : "Play sizzle reel"}
             >
               <span className="flex size-14 rotate-3 items-center justify-center bg-[#f02616] text-white transition duration-300 group-hover:-rotate-3 group-hover:scale-110 md:size-16">
                 <span className="size-5">
@@ -129,9 +145,11 @@ export default function HomePage() {
               </span>
               <span>
                 <span className="block text-sm font-bold uppercase tracking-[0.12em]">
-                  {reelPlaying ? "Pause reel" : "Play showreel"}
+                    {reelPlaying ? "Pause sizzle reel" : "Play sizzle reel"}
                 </span>
-                <span className="mt-1 block text-xs text-white/60">01:24 min — sound on</span>
+                  <span className="mt-1 block text-xs text-white/60">
+                    {formatReelDuration(reelDuration)} — sound on
+                  </span>
               </span>
             </button>
             <p className="hidden text-xs uppercase tracking-[0.14em] text-white/50 md:block">

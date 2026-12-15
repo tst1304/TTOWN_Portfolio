@@ -1,0 +1,16 @@
+# Homepage hero video
+
+The homepage sizzle reel is configured in `src/homeMedia.ts`.
+
+## Fastest replacement
+
+1. Replace `public/assets/sola-showreel.mp4` with the new MP4.
+2. Replace `public/assets/sola-showreel-poster.jpg` with its first frame.
+
+Keeping those filenames means no code changes are required. The duration label is read from the
+video metadata automatically.
+
+## Use different filenames
+
+Add the video and poster under `public/assets/`, then update only the `src`, `poster`, and `type`
+values in `src/homeMedia.ts`.
