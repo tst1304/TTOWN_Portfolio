@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { caseStudyAssets, type ProjectMedia } from "./caseStudyAssets";
 import { projects } from "./projectData";
+import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
 function Arrow({ className = "" }: { className?: string }) {
@@ -287,6 +288,7 @@ export default function ProjectPage() {
           </div>
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }

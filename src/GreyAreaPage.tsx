@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
 const greyAsset = (name: string) => `/assets/grey-area/${name}`;
@@ -401,6 +402,7 @@ export default function GreyAreaPage() {
           </div>
         </div>
       </section>
+      <SiteFooter />
     </main>
   );
 }
