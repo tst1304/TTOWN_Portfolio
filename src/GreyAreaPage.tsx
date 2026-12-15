@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { greyAreaHeroMedia } from "./greyAreaMedia";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
@@ -34,6 +35,19 @@ const frameToneClasses = {
   "light-black": "border-[#000000] bg-[#e5e2da]",
   "light-ink": "border-[#090909] bg-[#e5e2da]",
 } as const;
+
+function formatVideoDuration(duration: number | null) {
+  if (duration === null || !Number.isFinite(duration) || duration <= 0) {
+    return "Loading duration";
+  }
+
+  if (duration >= 60) {
+    const minutes = Math.round((duration / 60) * 10) / 10;
+    return `${minutes.toLocaleString(undefined, { maximumFractionDigits: 1 })} min`;
+  }
+
+  return `${Math.round(duration)} sec`;
+}
 
 function StudySection({
   eyebrow,
@@ -77,6 +91,7 @@ function StudySection({
 
 export default function GreyAreaPage() {
   const [reelPlaying, setReelPlaying] = useState(false);
+  const [reelDuration, setReelDuration] = useState<number | null>(null);
   const reelRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -136,18 +151,16 @@ export default function GreyAreaPage() {
             <video
               ref={reelRef}
               className="grey-reel-media h-full w-full object-cover"
-              poster={greyAsset("grey-area-title-sequence-poster.jpg")}
+              poster={greyAreaHeroMedia.poster}
               preload="metadata"
               playsInline
+              onLoadedMetadata={(event) => setReelDuration(event.currentTarget.duration)}
               onPlay={() => setReelPlaying(true)}
               onPause={() => setReelPlaying(false)}
               onEnded={handleReelEnded}
               aria-hidden="true"
             >
-              <source
-                src={greyAsset("grey-area-title-sequence.mp4")}
-                type="video/mp4"
-              />
+              <source src={greyAreaHeroMedia.src} type={greyAreaHeroMedia.type} />
             </video>
             <div className="grey-reel-gradient pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
             <div className="grey-reel-overlay absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 md:p-7">
@@ -157,7 +170,7 @@ export default function GreyAreaPage() {
                   event.stopPropagation();
                   toggleReel();
                 }}
-                aria-label={reelPlaying ? "Pause Grey Area title sequence" : "Play Grey Area title sequence"}
+                aria-label={reelPlaying ? "Pause Grey Area video" : "Play Grey Area video"}
               >
                 <span className="flex size-14 rotate-3 items-center justify-center bg-[#f02616] text-white transition duration-300 group-hover:-rotate-3 group-hover:scale-110 md:size-16">
                   <span className="size-5">
@@ -166,10 +179,10 @@ export default function GreyAreaPage() {
                 </span>
                 <span>
                   <span className="block text-sm font-bold uppercase tracking-[0.12em]">
-                    {reelPlaying ? "Pause sequence" : "Play title sequence"}
+                    {reelPlaying ? "Pause video" : "Play video"}
                   </span>
                   <span className="mt-1 block text-xs text-white/60">
-                    00:35 — sound on
+                    {formatVideoDuration(reelDuration)} — sound on
                   </span>
                 </span>
               </button>
