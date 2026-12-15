@@ -110,9 +110,9 @@ export default function HomePage() {
               Independent motion designer &amp; director turning bright ideas into moving worlds.
             </p>
             <p className="hidden text-right text-xs font-semibold uppercase leading-[1.625] tracking-[0.16em] text-white/60 sm:block">
-              London / Everywhere
+              Rochester / Everywhere
               <br />
-              Available for select projects
+              Available for hire
             </p>
           </div>
 
