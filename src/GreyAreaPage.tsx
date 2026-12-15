@@ -143,7 +143,7 @@ export default function GreyAreaPage() {
             </p>
           </div>
           <div
-            className={`grey-reel case-hero noise relative mt-10 aspect-[4/3] overflow-hidden bg-[#080808] sm:aspect-[16/9] lg:aspect-[2/1] ${
+            className={`grey-reel relative mt-10 aspect-[4/3] overflow-hidden bg-[#080808] sm:aspect-[16/9] lg:aspect-[2/1] ${
               reelPlaying ? "is-playing cursor-pointer" : ""
             }`}
             onClick={reelPlaying ? toggleReel : undefined}
@@ -162,6 +162,7 @@ export default function GreyAreaPage() {
             >
               <source src={greyAreaHeroMedia.src} type={greyAreaHeroMedia.type} />
             </video>
+            <div className="grey-reel-shade pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/35 to-transparent md:h-32" />
             <div className="grey-reel-overlay absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 md:p-7">
               <button
                 className="group flex items-center gap-4 text-left"
