@@ -7,8 +7,10 @@ import path from "node:path";
 import siteConfiguration from "./.figma/make/site.json";
 
 // Vite config — https://vitejs.dev/config/
-export default defineConfig(({ plugins: [react()],
-  base: '/TTOWN_Portfolio/', TTOWN_Portfolio }) => {
+export default defineConfig(({ 
+  plugins: [react()],
+  base: '/YOUR-REPO-NAME/', TTOWN_Portfolio 
+}) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === "development";
 
