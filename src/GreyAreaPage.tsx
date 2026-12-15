@@ -4,8 +4,9 @@ import { greyAreaHeroMedia } from "./greyAreaMedia";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
-const greyAsset = (name: string) => `tst1304.github.ioTTOWN_Portfolio/assets/TTOWN_Portfolio/assets/grey-area/${name}`;
+const greyAsset = (name: string) => `public/assets/grey-area/${name}`;
 
+//const greyAsset = (name: string) => `tst1304.github.ioTTOWN_Portfolio/assets/TTOWN_Portfolio/assets/grey-area/${name}`;
 function PlayIcon({ playing }: { playing: boolean }) {
   return playing ? (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
