@@ -5,7 +5,8 @@ import { projects } from "./projectData";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
-const asset = (name: string) => `TTOWN_Portfolio/assets/${name}`;
+const asset = (name: string) => `tst1304/TTOWN_Portfolio/refs/heads/figma/sesame-offset-6c68/public/assets/${name}`;
+//tst1304/TTOWN_Portfolio/refs/heads/figma/sesame-offset-6c68/public/assets/Hero Sizzle Reel/portfolio-sizzlereel-poster.jpg
 
 function PlayIcon({ playing }: { playing: boolean }) {
   if (!playing) {
