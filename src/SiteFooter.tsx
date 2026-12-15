@@ -39,8 +39,13 @@ export default function SiteFooter() {
             >
               LINKEDIN
             </a>
-            <a href="https://vimeo.com" target="_blank" rel="noreferrer">
-              Vimeo
+            <a
+              href="https://vimeo.com/user215537854"
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-[#c8c5bd]"
+            >
+              VIMEO
             </a>
           </div>
         </div>
