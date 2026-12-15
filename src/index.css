@@ -137,19 +137,6 @@
   }
 }
 
-.grit-shell::before {
-  position: fixed;
-  z-index: 60;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    repeating-linear-gradient(7deg, transparent 0 19px, rgba(255, 255, 255, 0.025) 20px 21px),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-  content: "";
-  opacity: 0.24;
-  mix-blend-mode: screen;
-}
-
 .nav-link {
   position: relative;
   color: rgba(255, 255, 255, 0.7);
@@ -179,24 +166,9 @@
   transform-origin: left;
 }
 
-.noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
-}
-
-.paper-section {
-  position: relative;
-  background-image:
-    linear-gradient(94deg, transparent 0 49.5%, rgba(0, 0, 0, 0.025) 50%, transparent 50.5%),
-    url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.14'/%3E%3C/svg%3E");
-  background-blend-mode: multiply;
-}
-
+.paper-section,
 .case-paper {
   position: relative;
-  background-image:
-    linear-gradient(94deg, transparent 0 49.5%, rgba(0, 0, 0, 0.024) 50%, transparent 50.5%),
-    url("/assets/grey-area/0cf314f2e3899de9.png");
-  background-blend-mode: multiply;
 }
 
 .case-board {
