@@ -4,7 +4,7 @@ import { greyAreaHeroMedia } from "./greyAreaMedia";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
-const greyAsset = (name: string) => `/public/assets/grey-area/${name}`;
+const greyAsset = (name: string) => `./assets/grey-area/${name}`;
 
 function PlayIcon({ playing }: { playing: boolean }) {
   return playing ? (
