@@ -5,7 +5,7 @@ import { projects } from "./projectData";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
-const asset = (name: string) => `/assets/${name}`;
+const asset = (name: string) => `TTOWN_Portfolio/assets/${name}`;
 
 function PlayIcon({ playing }: { playing: boolean }) {
   if (!playing) {

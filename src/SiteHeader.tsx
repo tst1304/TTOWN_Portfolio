@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const asset = (name: string) => `/assets/${name}`;
+const asset = (name: string) => `TTOWN_Portfolio/assets/${name}`;
 
 export default function SiteHeader({ home = false }: { home?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);

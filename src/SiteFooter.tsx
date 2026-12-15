@@ -18,7 +18,7 @@ export default function SiteFooter() {
             Say hello
             <span className="grid size-11 place-items-center bg-[#090909] text-white">
               <img
-                src="/assets/a3e18.svg"
+                src="TTOWN_Portfolio/assets/a3e18.svg"
                 alt=""
                 className="size-5 transition group-hover:rotate-45"
               />

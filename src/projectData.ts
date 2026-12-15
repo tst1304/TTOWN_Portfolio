@@ -22,7 +22,7 @@ export const projects: Project[] = [
     category: "Title Sequence",
     year: "2025",
     client: "Grey Area",
-    image: "/assets/0e8f8.png",
+    image: "TTOWN_Portfolio/assets/0e8f8.png",
     description: "A graphic title sequence balancing stark typography with expressive movement.",
     overview:
       "Grey Area turns a monochrome editorial system into a restless sequence of scale, rhythm, and interruption.",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     category: "Experimental",
     year: "2025",
     client: "Self-initiated",
-    image: "/assets/f8f0f.png",
+    image: "TTOWN_Portfolio/assets/f8f0f.png",
     description: "An experimental lyric video driven by kinetic type, color, and sound.",
     overview:
       "Lyric Video turns a vocal performance into a vivid sequence of oversized typography, pulsing light, and shifting texture.",
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     category: "Title Sequence",
     year: "2026",
     client: "Independent",
-    image: "/assets/9ad02.png",
+    image: "TTOWN_Portfolio/assets/9ad02.png",
     description: "A surreal title sequence built from soft forms and vivid synthetic materials.",
     overview:
       "End Of The World uses organic 3D forms to build an uncanny visual world that shifts between calm and unease.",
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     category: "Thesis Project",
     year: "2027",
     client: "Airplane Museum",
-    image: "/assets/8ea8ef473f08fb19.png",
+    image: "TTOWN_Portfolio/assets/8ea8ef473f08fb19.png",
     description: "An atmospheric identity and spatial motion study for an aviation collection.",
     overview:
       "Airplane Museum explores how archival material and contemporary motion can make a historic collection feel present.",
@@ -93,7 +93,7 @@ export const projects: Project[] = [
     category: "Commercial",
     year: "2026",
     client: "Luxury Car",
-    image: "/assets/c4914fdb5bc1fb75.png",
+    image: "TTOWN_Portfolio/assets/c4914fdb5bc1fb75.png",
     description: "A cinematic automotive film shaped by controlled light, shadow, and motion.",
     overview:
       "Luxury Car uses precise lighting and restrained camera movement to reveal an automotive form with confidence and atmosphere.",
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     category: "Environment Design",
     year: "2026",
     client: "Santa Fe",
-    image: "/assets/ff02d88fed5f3d63.png",
+    image: "TTOWN_Portfolio/assets/ff02d88fed5f3d63.png",
     description: "An environment-led visual study pairing architecture, history, and atmosphere.",
     overview:
       "Santa Fe - 1910 builds a quiet visual narrative from landscape, architecture, and archival references.",
@@ -128,7 +128,7 @@ export const projects: Project[] = [
     category: "3d Animation",
     year: "2025",
     client: "Independent",
-    image: "/assets/c6c77f7a9fba494d.png",
+    image: "TTOWN_Portfolio/assets/c6c77f7a9fba494d.png",
     description: "A graphic logo animation built from spiraling rhythm, contrast, and depth.",
     overview:
       "Animated Logo turns a compact identity mark into an energetic 3D sequence of repeated forms and sweeping motion.",
